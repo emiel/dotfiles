@@ -1,11 +1,11 @@
 {
   "plugins": {
     "ale": {
-      "rev": "e1789bc54483d76ac9ddb40b633d1645c8281914",
+      "rev": "422c0e8ef42e2315a5b58dc281fccc59b816c37a",
       "src": "https://github.com/dense-analysis/ale"
     },
     "codecompanion.nvim": {
-      "rev": "fd07e440c115e318031c5f3f8c746f01eb4cac56",
+      "rev": "6794c8bcbe9e8614588749cafb5de29d7fa57c3b",
       "src": "https://www.github.com/olimorris/codecompanion.nvim",
       "version": "19.0.0 - 20.0.0"
     },
@@ -22,11 +22,11 @@
       "src": "https://github.com/kepano/flexoki-neovim"
     },
     "fzf": {
-      "rev": "f7ae439ff5b2f8298716d39783a546db793b0625",
+      "rev": "75bf7e10a37a1083bad048e520b61214652773a8",
       "src": "https://github.com/junegunn/fzf"
     },
     "fzf.vim": {
-      "rev": "d2a59a992a2455f609c0fde2ebd84427ea8f919a",
+      "rev": "fe5f1fd45418c1a4d905f44a59357008058cc789",
       "src": "https://github.com/junegunn/fzf.vim"
     },
     "goyo.vim": {
@@ -34,7 +34,7 @@
       "src": "https://github.com/junegunn/goyo.vim"
     },
     "markview.nvim": {
-      "rev": "5d9fc2aa6dd1c2fbdc7a68bc79b300e9967b21ff",
+      "rev": "120f9a1811e61859e3c68d7b0eae474068b41b95",
       "src": "https://www.github.com/OXY2DEV/markview.nvim"
     },
     "matchit": {
@@ -42,7 +42,7 @@
       "src": "https://github.com/chrisbra/matchit"
     },
     "mini.nvim": {
-      "rev": "a311ed247d527db9592bb434356badc705363746",
+      "rev": "040748f045a874174257a79a5cb3ac3e4d74e3bf",
       "src": "https://github.com/nvim-mini/mini.nvim"
     },
     "nerdtree": {
@@ -62,7 +62,7 @@
       "src": "https://github.com/NLKNguyen/papercolor-theme"
     },
     "papercolor-theme-slim": {
-      "rev": "28a1cf810091fd9d903caf4473327afca7418c33",
+      "rev": "fe0d36c4626dfc4b804ebfb3bf7cc66b2ada9617",
       "src": "https://github.com/pappasam/papercolor-theme-slim"
     },
     "plenary.nvim": {
@@ -74,11 +74,11 @@
       "src": "https://github.com/purescript-contrib/purescript-vim"
     },
     "render-markdown.nvim": {
-      "rev": "4663eb3ecd538bd5062628fb6d95bbe6bdca78f6",
+      "rev": "d0eec75532054052517b493f70d9e804fb40a35c",
       "src": "https://github.com/MeanderingProgrammer/render-markdown.nvim"
     },
     "ts-expand-hover.nvim": {
-      "rev": "f83350d29e7163ac2dc017900051565b41addd1f",
+      "rev": "8b9a5b7e5385df10c8778a6e19d42e72dca10168",
       "src": "https://github.com/nemanjamalesija/ts-expand-hover.nvim"
     },
     "typescript-vim": {

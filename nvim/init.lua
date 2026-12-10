@@ -1,4 +1,3 @@
---
 -- Global options
 --
 
@@ -53,8 +52,13 @@ vim.opt.winborder = "rounded"
 vim.g.mapleader = ","
 vim.g.maplocalleader = "\\"
 
--- Stop highlighting search matches and clear/redraw screen.
-vim.keymap.set("n", "<c-l>", ":nohlsearch<cr><c-l>")
+vim.keymap.set("n", "<Leader>s", ":set spell!<cr>")
+
+-- Yank current filename with path (relative)
+vim.keymap.set("n", "<Leader>yf", function()
+  local path = vim.fn.expand("%")
+  vim.fn.setreg("+", path)
+end)
 
 -- ALE
 vim.keymap.set("n", "<Leader>Ad", "<Plug>(ale_detail)", { unique = true })
@@ -66,7 +70,7 @@ vim.keymap.set("n", "<c-k>", "<Plug>(ale_previous_wrap)", { unique = true })
 vim.keymap.set("n", "<Leader>D", "<Plug>DashSearch", { unique = true, silent = true })
 
 -- fzf.vim
-vim.keymap.set("n", "<Leader>g", ":FzfRg<space>", { unique = true })
+vim.keymap.set("n", "<Leader>g", ":FzfRgH<space>", { unique = true })
 vim.keymap.set("n", "<Leader>b", ":FzfBuffers<CR>", { unique = true })
 vim.keymap.set("n", "<Leader>f", ":FzfFiles<CR>", { unique = true })
 vim.keymap.set("n", "<Leader>h", ":FzfHelptags<CR>", { unique = true })
@@ -143,6 +147,18 @@ vim.lsp.config("elm-ls", {
   cmd = { "elm-language-server" },
   filetypes = { "elm" },
   root_markers = { "elm.json", ".git" },
+})
+
+vim.lsp.config("go-ls", {
+  cmd = { "gopls", "serve" },
+  filetypes = { "go" },
+  root_markers = { ".git" },
+})
+
+vim.lsp.config("harper-ls", {
+  cmd = { "harper-ls", "--stdio" },
+  filetypes = { "gitcommit", "markdown", "text", "tex", "typst" },
+  root_markers = { ".git" },
 })
 
 vim.lsp.config("lua-ls", {
@@ -223,20 +239,19 @@ vim.lsp.config("terramate-ls", {
 vim.lsp.config("vtsls", {
   cmd = { "vtsls", "--stdio" },
   filetypes = { "typescript", "typescriptreact" },
-  root_markers = { "tsconfig.json" },
+  root_markers = { "pnpm-workspace.yaml", "tsconfig.json" },
 })
 
 vim.lsp.enable({
   "elm-ls",
+  "go-ls",
+  "harper-ls",
   "lua-ls",
   "ocaml-ls",
-  "purescript-ls",
+  -- "purescript-ls",
   "pyright-ls",
-  -- "ruff-ls",
   "tailwindcss-ls",
   "terraform-ls",
-  -- "terramate-ls",
-  -- "typescript-ls",
   "vtsls",
 })
 
@@ -341,20 +356,26 @@ vim.g.ale_virtualtext_cursor = "disabled"
 
 vim.g.fzf_command_prefix = "Fzf"
 
--- if executable('rg')
---   $FZF_DEFAULT_COMMAND = "rg --files --hidden --glob '!{node_modules,.git}'"
--- endif
+if vim.fn.executable("rg") == 1 then
+  vim.env.FZF_DEFAULT_COMMAND = 'rg --files --hidden --glob "!{node_modules,.git}"'
+end
 
--- def FzfRgSuper(query: string, fullscreen: bool)
---   const command_fmt = 'rg --column --line-number --no-heading --color=always --smart-case -- %s || true'
---   const initial_command = printf(command_fmt, shellescape(query))
---   const reload_command = printf(command_fmt, '{q}')
---   const spec = {'options': ['--phony', '--query', query, '--bind', 'change:reload:' .. reload_command]}
-
---   fzf#vim#grep(initial_command, 1, fzf#vim#with_preview(spec), fullscreen)
--- enddef
-
--- command! -nargs=* -bang FzfRG call FzfRgSuper(<q-args>, <bang>0)
+-- :FzfRgH [query] — like the provided FzfRg but searches hidden files as well.
+vim.api.nvim_create_user_command("FzfRgH", function(opts)
+  local esc = vim.fn["fzf#shellescape"]
+  local query = opts.args ~= "" and opts.args or ".*"
+  local cmd = table.concat({
+    "rg --column --line-number --no-heading --color=always --smart-case --hidden",
+    "--glob=" .. esc("!.git"),
+    "--",
+    esc(query),
+  }, " ")
+  vim.fn["fzf#vim#grep"](cmd, 1, vim.fn["fzf#vim#with_preview"](), opts.bang and 1 or 0)
+end, {
+  bang = true,
+  nargs = "*",
+  desc = "ripgrep incl. hidden files via fzf.vim",
+})
 
 --
 -- NERDTree
@@ -383,9 +404,11 @@ require("codecompanion").setup({
   interactions = {
     chat = {
       adapter = "mistral",
+      model = "zai-glm-5.3",
     },
     inline = {
       adapter = "mistral",
+      model = "zai-glm-5.3",
     },
   },
   opts = {
@@ -413,30 +436,39 @@ require("ts_expand_hover").setup({
   },
 })
 
-require("render-markdown").setup({
-  render_modes = false, -- never render in normal editable buffers
-  overrides = {
-    buftype = {
-      nofile = {
-        render_modes = true, -- but always render in the preview buffer
-      },
-    },
-  },
-})
+require("render-markdown").setup(
+  {
+    enabled = false,
+    -- overrides = {
+    --   buftype = {
+    --     nofile = {
+    --       render_modes = true, -- but always render in the preview buffer
+    --     },
+    --   },
+    -- },
+  }
+  -- {
+  -- render_modes = false, -- never render in normal editable buffers
+  -- overrides = {
+  --   buftype = {
+  --     nofile = {
+  --       render_modes = true, -- but always render in the preview buffer
+  --     },
+  --   },
+  -- },
+  -- }
+)
 
 vim.keymap.set(
   "n",
-  "<Leader>mp",
+  "<Leader>md",
+  ":RenderMarkdown toggle<CR>",
+  { desc = "Toggle Markdown render" }
+)
+
+vim.keymap.set(
+  "n",
+  "<Leader>vmd",
   ":RenderMarkdown preview<CR>",
   { desc = "Markdown split preview" }
 )
-
--- vim.api.nvim_create_autocmd("FileType", {
---   pattern = "markdown",
---   callback = function()
---     -- Open the preview in a vertical split
---     vim.cmd("vsplit | RenderMarkdown")
---     -- Focus back to the original window
---     vim.cmd("wincmd p")
---   end,
--- })

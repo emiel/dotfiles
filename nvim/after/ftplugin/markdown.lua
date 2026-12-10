@@ -1,4 +1,4 @@
-vim.b.ale_linters = { "marksman" }
+-- vim.b.ale_linters = { "marksman" }
 vim.b.ale_fixers = { "prettier" }
 
 --
